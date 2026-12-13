@@ -7,7 +7,9 @@ Punch It! runs as three Unreal content files. You only need Node.js to build the
 **Tested on Steam build 27200067 (Auto-399168).** Two manual launches on one PC skipped the opening sequence and exited cleanly. The second run used neither `-nosplash` nor `-nostartupmovies`. [See the test record and limitations](docs/build-27200067.md#startup-tests).
 
 > [!IMPORTANT]
-> Remove the three files before a game update. The builder checks the installed game when you build. An installed mod cannot detect a later update or disable itself.
+> **Before a game update**, move the [three Punch It! files](#install) out of the game folder. The mod can't disable itself when Steam updates the game.
+>
+> **Already updated?** You can [verify the game files in Steam](#after-a-game-update) and reinstall Punch It! once your new build is supported.
 
 ### Scope and permissions
 
@@ -42,6 +44,14 @@ Copy these three files together from the build folder into **`Griffin\Content\Pa
 | `zzz_PunchIt_P.utoc` | 601 bytes |
 
 Launch from Steam. The opening movies should be skipped. Shader compilation, loading saves, account prompts and agreements can still take time. The desktop splash image is separate and Punch It! leaves it alone.
+
+## After a game update
+
+Close the game before you start.
+
+1. **Verify game files (optional).** Back up any changes to original game files you want to keep. In your Steam Library, right-click **STAR WARS Galactic Racer** and choose **Properties → Installed Files → [Verify integrity of game files](https://help.steampowered.com/en/faqs/view/0C48-FCBD-DA71-93EB)**. Wait for Steam to finish.
+2. **Check for leftover files.** Steam can repair original game files but may leave added mods in place. Before launching, move any remaining `zzz_PunchIt_P.pak`, `zzz_PunchIt_P.ucas` and `zzz_PunchIt_P.utoc` out of `Griffin\Content\Paks`. Check `~mods` too if you used it.
+3. **Reapply when compatible.** Confirm the game starts without Punch It!, then close it. [Install](#install) a version confirmed for your new Steam build. If none is available, leave the mod out for now.
 
 ## Remove or troubleshoot
 
