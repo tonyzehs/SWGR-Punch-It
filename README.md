@@ -11,7 +11,7 @@ Punch It! runs as three Unreal content files. The game needs no UE4SS, DLL loade
 
 ## Download
 
-Match your Steam build to the table, download the ZIP and follow the [installation steps](#install). Node.js is only needed if you [build from source](#build-the-standard-mod).
+Download Punch It! from **[Nexus Mods](https://www.nexusmods.com/starwarsgalacticracer/mods/99)** or use the GitHub ZIP below. Match your Steam build to the table and follow the [installation steps](#install). Node.js is only needed if you [build from source](#build-the-standard-mod).
 
 | Windows Steam build | Mod version | Ready-to-install ZIP |
 | --- | --- | --- |
