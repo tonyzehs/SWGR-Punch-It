@@ -1,0 +1,16 @@
+{
+  "name": "swgr-punch-it",
+  "private": true,
+  "type": "module",
+  "description": "Build a local standalone startup override for STAR WARS Galactic Racer",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "ooz-wasm": "2.0.0"
+  }
+}
