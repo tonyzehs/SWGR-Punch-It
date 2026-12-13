@@ -2,7 +2,17 @@
 
 Skip the opening movies in **STAR WARS Galactic Racer** on Windows. The standard build also shortens the middleware logos and keeps the photosensitivity warning.
 
-Punch It! runs as three Unreal content files. You only need Node.js to build them. The game needs no UE4SS, DLL loader, background process or Steam launch options.
+Punch It! runs as three Unreal content files. The game needs no UE4SS, DLL loader, background process or Steam launch options.
+
+## Download
+
+Match your Steam build to the table, download the ZIP and follow the [installation steps](#install). Node.js is only needed if you [build from source](#build-the-standard-mod).
+
+| Windows Steam build | Mod version | Ready-to-install ZIP |
+| --- | --- | --- |
+| 27200067 | [v0.1.0](CHANGELOG.md) | [PunchIt-v0.1.0-Steam-27200067.zip](https://github.com/tonyzehs/SWGR-Punch-It/releases/download/v0.1.0/PunchIt-v0.1.0-Steam-27200067.zip) |
+
+On the [Releases page](https://github.com/tonyzehs/SWGR-Punch-It/releases), choose the named Punch It! ZIP under **Assets**. GitHub's automatic source archives contain the builder. If your Steam build is missing from this table, wait for a compatible release.
 
 **Tested on Steam build 27200067 (Auto-399168).** Two manual launches on one PC skipped the opening sequence and exited cleanly. The second run used neither `-nosplash` nor `-nostartupmovies`. [See the test record and limitations](docs/build-27200067.md#startup-tests).
 
@@ -15,27 +25,11 @@ Punch It! runs as three Unreal content files. You only need Node.js to build the
 
 This is an unofficial development project. The [game's Steam licence](https://store.steampowered.com/eula/4078430_eula_0) restricts modifications, changes to attribution notices and user-generated content. The output contains modified copies of game widgets. No permission to redistribute those files is implied. Multiplayer compatibility has not been tested.
 
-## Build the standard mod
-
-This repository contains the builder, tests and documentation. You supply the game files from your Steam installation.
-
-1. Install [Node.js](https://nodejs.org/) 22 or newer, including npm.
-2. Find the game's installation folder in Steam. The correct folder contains `Griffin` and `SWGR.exe`.
-3. Open PowerShell in this repository. Adjust `$game` if your Steam library is on another drive.
-
-```powershell
-$game = 'C:\Program Files (x86)\Steam\steamapps\common\STAR WARS Galactic Racer'
-npm ci --ignore-scripts
-node tools/build.mjs "$game" ".\build\standard"
-```
-
-The builder reads your installation and writes to `build\standard\Griffin\Content\Paks` inside this project. It refuses to write into the game folder or overwrite a previous build. If you rebuild, choose a fresh output folder.
-
 ## Install
 
 Close the game. Remove any earlier startup override, including the older `zzz_No-Intro_P` files, before installing Punch It! Check both `Paks` and any `~mods` subfolder for duplicates.
 
-Copy these three files together from the build folder into **`Griffin\Content\Paks` directly under the game folder**. Stop if a destination file already exists.
+Extract the downloaded ZIP to a temporary folder. Open the game's installation folder in Steam and look for `Griffin` and `SWGR.exe`. Copy the following three files from the extracted `Griffin\Content\Paks` directory into the game's **`Griffin\Content\Paks`** directory. Stop if a destination file already exists.
 
 | File | Standard build size |
 | --- | ---: |
@@ -67,6 +61,22 @@ Close the game before you start.
 
 An older mod may have replaced `Griffin\Content\Splash\Splash.png` with a four-byte placeholder. Deleting the placeholder will not restore the original. If you need to recover stock files, back up other modifications before using Steam's file verification.
 
+## Build the standard mod
+
+The repository contains the builder, tests and documentation. You supply the game files from your Steam installation.
+
+1. Install [Node.js](https://nodejs.org/) 22 or newer, including npm.
+2. Find the game's installation folder in Steam. The correct folder contains `Griffin` and `SWGR.exe`.
+3. Open PowerShell in this repository. Adjust `$game` if your Steam library is on another drive.
+
+```powershell
+$game = 'C:\Program Files (x86)\Steam\steamapps\common\STAR WARS Galactic Racer'
+npm ci --ignore-scripts
+node tools/build.mjs "$game" ".\build\standard"
+```
+
+The builder reads your installation and writes to `build\standard\Griffin\Content\Paks` inside this project. Use these three files for the [installation steps](#install). It refuses to write into the game folder or overwrite a previous build. If you rebuild, choose a fresh output folder.
+
 ## Other builds and development
 
 The standard build is the only variant tested in-game. For package details, experimental variants, offline builds and update checks, see the [build notes](docs/build-27200067.md).
@@ -83,6 +93,10 @@ node --test
 The tests build into temporary directories. They do not install the mod or launch the game.
 
 When reporting a problem, include the Steam build ID, variant, install path relative to the game folder, launch options and the last screen you saw. Redact personal paths and account details. Keep game assets and saves out of reports.
+
+## Licence
+
+The [MIT licence](LICENSE) covers the project's original source code, tests and documentation. It grants no rights to the game's content, including the modified widgets in the runtime ZIP. Third-party software retains its own licence. The GPL-licensed decoder is installed separately for local builds and is absent from the runtime ZIP.
 
 ## Credits
 
