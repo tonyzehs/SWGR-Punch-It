@@ -1,4 +1,9 @@
-# Punch It!
+<h1>
+  <picture>
+    <source media="(max-width: 640px)" srcset="docs/images/punch-it-splash.png">
+    <img src="docs/images/punch-it-header.png" alt="Punch It! — Skip Intro Videos">
+  </picture>
+</h1>
 
 Skip the opening movies in **STAR WARS Galactic Racer** on Windows. The standard build also shortens the middleware logos and keeps the photosensitivity warning.
 
@@ -27,9 +32,11 @@ This is an unofficial development project. The [game's Steam licence](https://st
 
 ## Install
 
-Close the game. Remove any earlier startup override, including the older `zzz_No-Intro_P` files, before installing Punch It! Check both `Paks` and any `~mods` subfolder for duplicates.
+1. Close the game. If you used an earlier intro skip, remove it first. Check `Griffin\Content\Paks` and its `~mods` subfolder for old `zzz_PunchIt_P` or `zzz_No-Intro_P` files.
+2. In Steam, right-click **STAR WARS Galactic Racer** and choose **Manage → Browse local files**. You should see `SWGR.exe` and a folder named `Griffin`.
+3. Open the downloaded ZIP and **drag its `Griffin` folder into the window containing `SWGR.exe`**. Drop it beside the existing `Griffin` folder. Allow Windows to merge the folders. If asked to replace files, cancel and check for an earlier installation.
 
-Extract the downloaded ZIP to a temporary folder. Open the game's installation folder in Steam and look for `Griffin` and `SWGR.exe`. Copy the following three files from the extracted `Griffin\Content\Paks` directory into the game's **`Griffin\Content\Paks`** directory. Stop if a destination file already exists.
+This puts all three files in `Griffin\Content\Paks` automatically.
 
 | File | Standard build size |
 | --- | ---: |
@@ -105,5 +112,7 @@ The [MIT licence](LICENSE) covers the project's original source code, tests and 
 - [ooz-wasm](https://github.com/SnosMe/ooz-wasm) 2.0.0 supplies the build-time decoder (GPL-3.0-or-later).
 - [ReToc](https://github.com/trumank/retoc) was a reference for the Unreal container formats.
 - The hash tests use the [official BLAKE3 test vectors](https://github.com/BLAKE3-team/BLAKE3/blob/master/test_vectors/test_vectors.json).
+
+The [header](docs/images/punch-it-header.png) and [splash artwork](docs/images/punch-it-splash.png) were created with ChatGPT.
 
 OpenAI Codex generated code, tests and documentation for this project. A player tested the standard build in Steam. Punch It! is unaffiliated with the game's developer and publisher.
