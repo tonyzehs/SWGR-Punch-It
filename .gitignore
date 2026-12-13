@@ -1,0 +1,28 @@
+# Keep local handoffs, reference downloads and build products private.
+/HANDOFF/
+/references/
+/*.git/
+node_modules/
+build/
+scratch/
+Griffin/
+
+# Game files, archives and build dependencies
+*.zip
+*.7z
+*.rar
+*.pak
+*.utoc
+*.ucas
+*.uasset
+*.bin
+*.bk2
+*.wasm
+*.dll
+*.exe
+*.log
+*.b64
+
+# Desktop metadata
+Thumbs.db
+.DS_Store
