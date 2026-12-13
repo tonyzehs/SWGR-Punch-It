@@ -5,7 +5,9 @@
   </picture>
 </h1>
 
-Skip the opening movies in **STAR WARS Galactic Racer** on Windows. The standard build also shortens the middleware logos and keeps the photosensitivity warning.
+Punch It! skips the intro videos when you launch **STAR WARS Galactic Racer** on Windows. Campaign intros and other in-game cutscenes still play as usual.
+
+The standard build keeps the photosensitivity warning and cuts the startup logo delay from 3 seconds to 0.05 seconds, making the logos imperceptible in practice.
 
 Punch It! runs as three Unreal content files. The game needs no UE4SS, DLL loader, background process or Steam launch options.
 
