@@ -9,36 +9,38 @@ Punch It! skips the intro videos when you launch **STAR WARS Galactic Racer** on
 
 The standard build keeps the photosensitivity warning and cuts the startup logo delay from 3 seconds to 0.05 seconds, making the logos imperceptible in practice.
 
-Punch It! runs as three Unreal content files. The game needs no UE4SS, DLL loader, background process or Steam launch options.
+You only need three files to play. No UE4SS, DLL loader, background process or Steam launch options are required.
+
+[Download](#download) · [Install](#install) · [Game updates](#after-a-game-update) · [Uninstall or troubleshoot](#remove-or-troubleshoot) · [Build from source](docs/building.md) · [Maintenance guide](docs/maintenance.md)
 
 ## Download
 
-Download Punch It! from **[Nexus Mods](https://www.nexusmods.com/starwarsgalacticracer/mods/99)** or use the GitHub ZIP below. Match your Steam build to the table and follow the [installation steps](#install). Node.js is only needed if you [build from source](#build-the-standard-mod).
+**Check your Steam build first.** Right-click **STAR WARS Galactic Racer** in Steam and choose **Manage → Browse local files**. Go up two levels from the game folder to `steamapps`. Open `appmanifest_4078430.acf` in Notepad and look for `"buildid"`. Leave the file unchanged.
 
-| Windows Steam build | Mod version | Ready-to-install ZIP |
+| Windows Steam build | Mod version | Download |
 | --- | --- | --- |
-| 27200067 | [v0.1.0](CHANGELOG.md) | [PunchIt-v0.1.0-Steam-27200067.zip](https://github.com/tonyzehs/SWGR-Punch-It/releases/download/v0.1.0/PunchIt-v0.1.0-Steam-27200067.zip) |
+| 27200067 | [v0.1.0](CHANGELOG.md) | [Nexus Mods](https://www.nexusmods.com/starwarsgalacticracer/mods/99) · [GitHub ZIP](https://github.com/tonyzehs/SWGR-Punch-It/releases/download/v0.1.0/PunchIt-v0.1.0-Steam-27200067.zip) |
 
-On the [Releases page](https://github.com/tonyzehs/SWGR-Punch-It/releases), choose the named Punch It! ZIP under **Assets**. GitHub's automatic source archives contain the builder. If your Steam build is missing from this table, wait for a compatible release.
-
-**Tested on Steam build 27200067 (Auto-399168).** Two manual launches on one PC skipped the opening sequence and exited cleanly. The second run used neither `-nosplash` nor `-nostartupmovies`. [See the test record and limitations](docs/build-27200067.md#startup-tests).
+On [GitHub Releases](https://github.com/tonyzehs/SWGR-Punch-It/releases), choose **PunchIt-v0.1.0-Steam-27200067.zip** under **Assets**. The automatic *Source code* downloads are for developers. If your build is missing from the table, leave the mod out until a compatible version is available.
 
 > [!IMPORTANT]
-> **Before a game update**, move the [three Punch It! files](#install) out of the game folder. The mod can't disable itself when Steam updates the game.
+> **Before a game update**, move the [three mod files](#install) out of the game folder. Punch It! can't disable itself when Steam updates the game.
 >
-> **Already updated?** You can [verify the game files in Steam](#after-a-game-update) and reinstall Punch It! once your new build is supported.
+> **Already updated?** Follow the [recovery steps](#after-a-game-update) before launching.
 
 ### Scope and permissions
 
-This is an unofficial development project. The [game's Steam licence](https://store.steampowered.com/eula/4078430_eula_0) restricts modifications, changes to attribution notices and user-generated content. The output contains modified copies of game widgets. No permission to redistribute those files is implied. Multiplayer compatibility has not been tested.
+The standard mod passed [two startup checks on one PC](docs/build-27200067.md#startup-tests), including one without launch flags. Multiplayer, mod managers and other game builds are untested.
+
+This is an unofficial mod. The [game's Steam licence](https://store.steampowered.com/eula/4078430_eula_0) restricts modifications, changes to attribution notices and user-generated content. The ZIP includes modified copies of game widgets. No permission to redistribute them is implied.
 
 ## Install
 
-1. Close the game. If you used an earlier intro skip, remove it first. Check `Griffin\Content\Paks` and its `~mods` subfolder for old `zzz_PunchIt_P` or `zzz_No-Intro_P` files.
-2. In Steam, right-click **STAR WARS Galactic Racer** and choose **Manage → Browse local files**. You should see `SWGR.exe` and a folder named `Griffin`.
-3. Open the downloaded ZIP and **drag its `Griffin` folder into the window containing `SWGR.exe`**. Drop it beside the existing `Griffin` folder. Allow Windows to merge the folders. If asked to replace files, cancel and check for an earlier installation.
+1. **Close the game.** Remove any earlier intro skip. Check `Griffin\Content\Paks` and its `~mods` subfolder for old `zzz_PunchIt_P` or `zzz_No-Intro_P` files.
+2. In Steam, choose **Manage → Browse local files** for the game. You should see `SWGR.exe` and a folder named `Griffin`.
+3. **Drag the ZIP's `Griffin` folder into the window containing `SWGR.exe`.** Drop it beside the existing `Griffin` folder. Allow Windows to merge folders. If asked to replace files, cancel and check for an earlier installation.
 
-This puts all three files in `Griffin\Content\Paks` automatically.
+The merge places these files in `Griffin\Content\Paks` automatically. Keep one matching set.
 
 | File | Standard build size |
 | --- | ---: |
@@ -46,62 +48,41 @@ This puts all three files in `Griffin\Content\Paks` automatically.
 | `zzz_PunchIt_P.ucas` | 48,944 bytes |
 | `zzz_PunchIt_P.utoc` | 601 bytes |
 
-Launch from Steam. The opening movies should be skipped. Shader compilation, loading saves, account prompts and agreements can still take time. The desktop splash image is separate and Punch It! leaves it alone.
+Launch from Steam. The intro videos should be gone. The desktop splash and photosensitivity warning remain unchanged. Shader compilation, loading saves and account prompts can still take time.
 
 ## After a game update
 
-Close the game before you start.
-
-1. **Verify game files (optional).** Back up any changes to original game files you want to keep. In your Steam Library, right-click **STAR WARS Galactic Racer** and choose **Properties → Installed Files → [Verify integrity of game files](https://help.steampowered.com/en/faqs/view/0C48-FCBD-DA71-93EB)**. Wait for Steam to finish.
-2. **Check for leftover files.** Steam can repair original game files but may leave added mods in place. Before launching, move any remaining `zzz_PunchIt_P.pak`, `zzz_PunchIt_P.ucas` and `zzz_PunchIt_P.utoc` out of `Griffin\Content\Paks`. Check `~mods` too if you used it.
-3. **Reapply when compatible.** Confirm the game starts without Punch It!, then close it. [Install](#install) a version confirmed for your new Steam build. If none is available, leave the mod out for now.
+1. Close the game. Move any remaining `zzz_PunchIt_P.pak`, `zzz_PunchIt_P.ucas` and `zzz_PunchIt_P.utoc` out of `Griffin\Content\Paks`. Check `~mods` too if you used it.
+2. Try starting the game without the mod. If it still has trouble, close the game and back up any changes to original files. In Steam, choose **Properties → Installed Files → [Verify integrity of game files](https://help.steampowered.com/en/faqs/view/0C48-FCBD-DA71-93EB)**. Steam can restore original files and leave added mods in place.
+3. Once the game starts normally, close it. [Check the new build ID](#download) and [install](#install) only a version that supports it.
 
 ## Remove or troubleshoot
 
-**To uninstall**, close the game and remove only the three `zzz_PunchIt_P` files listed above. The standard mod leaves the original videos and startup packages in place.
+**To uninstall**, close the game and remove only the [three files above](#install). The standard mod leaves the original videos and game packages in place.
 
-| Symptom | What to check |
+| What you see | What to check |
 | --- | --- |
-| The builder rejects the game data | Check your Steam build and confirm the stock packages are intact. A new game build needs a compatibility review. |
-| An output file already exists | Pass a fresh output directory to the builder. |
-| The intro still plays | Check the destination and filenames. Compare all three [file hashes](docs/build-27200067.md#standard-file-hashes) and keep one matching set installed. |
-| Startup stalls or crashes | Remove the three files and check normal startup first. Look for other startup mods or changes left by an older install. |
-| A desktop image still appears | The desktop splash and the in-game opening movies are separate. This mod changes the in-game startup sequence. |
+| Intro videos still play when launching the game | Check the [build ID](#download), folder and [file hashes](docs/build-27200067.md#standard-file-hashes). Look for an extra `Griffin\Griffin` folder or a second copy in `~mods`. |
+| A video plays at the start of a campaign run | This is expected. Punch It! only changes startup before the main menu. |
+| The desktop splash image still appears | This image is separate from the intro videos. Punch It! leaves it alone. |
+| Startup stalls or crashes | Remove the three files, check for other startup mods and try the [recovery steps](#after-a-game-update). |
 
-An older mod may have replaced `Griffin\Content\Splash\Splash.png` with a four-byte placeholder. Deleting the placeholder will not restore the original. If you need to recover stock files, back up other modifications before using Steam's file verification.
+An older mod may have replaced `Griffin\Content\Splash\Splash.png` with a four-byte placeholder. Deleting it won't restore the original. Back up other changes before using Steam verification.
+
+Still stuck? [Open a GitHub issue](https://github.com/tonyzehs/SWGR-Punch-It/issues) or [post on Nexus Mods](https://www.nexusmods.com/starwarsgalacticracer/mods/99?tab=posts). Include your Steam build ID, mod version or variant, folder relative to `SWGR.exe`, launch options and the last screen you saw. Leave out account details, personal paths, game files and saves.
 
 ## Build the standard mod
 
-The repository contains the builder, tests and documentation. You supply the game files from your Steam installation.
-
-1. Install [Node.js](https://nodejs.org/) 22 or newer, including npm.
-2. Find the game's installation folder in Steam. The correct folder contains `Griffin` and `SWGR.exe`.
-3. Open PowerShell in this repository. Adjust `$game` if your Steam library is on another drive.
-
-```powershell
-$game = 'C:\Program Files (x86)\Steam\steamapps\common\STAR WARS Galactic Racer'
-npm ci --ignore-scripts
-node tools/build.mjs "$game" ".\build\standard"
-```
-
-The builder reads your installation and writes to `build\standard\Griffin\Content\Paks` inside this project. Use these three files for the [installation steps](#install). It refuses to write into the game folder or overwrite a previous build. If you rebuild, choose a fresh output folder.
+[Build from source](docs/building.md) with Node.js 22 or newer, the pinned decoder and a supported Steam installation. The guide covers [common errors](docs/building.md#common-errors) and [tests you can run without the game](docs/building.md#test-without-the-game).
 
 ## Other builds and development
 
-The standard build is the only variant tested in-game. For package details, experimental variants, offline builds and update checks, see the [build notes](docs/build-27200067.md).
-
-Run the tests from the project root. The second command group adds checks against your installed game using the `$game` path from the build step.
-
-```powershell
-node --test
-
-$env:SWGR_GAME_ROOT = $game
-node --test
-```
-
-The tests build into temporary directories. They do not install the mod or launch the game.
-
-When reporting a problem, include the Steam build ID, variant, install path relative to the game folder, launch options and the last screen you saw. Redact personal paths and account details. Keep game assets and saves out of reports.
+| Task | Start here |
+| --- | --- |
+| Take over maintenance or review a change | [Handoff and code map](docs/maintenance.md) · [Agent instructions](AGENTS.md) |
+| Check a game update or prepare a release | [Compatibility review](docs/maintenance.md#when-steam-updates-the-game) · [Release checklist](docs/maintenance.md#prepare-a-release) |
+| See what shipped and what was tested | [Changelog](CHANGELOG.md) · [Steam 27200067 build record](docs/build-27200067.md) |
+| Compare alternate builds | [Experimental variants](docs/build-27200067.md#experimental-variants) |
 
 ## Licence
 
